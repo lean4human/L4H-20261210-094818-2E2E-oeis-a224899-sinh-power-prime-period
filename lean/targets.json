@@ -24,6 +24,30 @@
           "value": "这条猜想问的是，由双曲正弦函数构成的指数生成函数系数，是否从第一个正下标起在每个素数模下按给定周期重复。"
         }
       },
+      "review": {
+        "boundary_cases": "The sequence is defined at zero with a(0)=1. The period begins at one, including prime two. Exact integer division by 2^k precedes the residue map.",
+        "correspondence": {
+          "conclusion": "Congruence of a(n+p-1) and a(n) modulo p is represented by equality of their integer casts to ZMod p.",
+          "correspondence": "The frozen manuscript, accepted bilingual content and finite-sum Lean definitions agree with the source after the inner-index reversal. The proposition preserves the universal statement.",
+          "definitions": "The EGF in NAME and EXAMPLE is represented by the finite binomial sum from the Mathematica entry, reindexed by j to k-j. Integer division is exact by the fixed upstream coefficient bridge.",
+          "hypotheses": "The only hypotheses of the modular assertion are p prime and n at least one. Both are present in the frozen Lean implication.",
+          "reviewer": "site-review-HMqDwxHjeUDOeKePd3EgA0-smd5FvC_ewS4RNVPJMXw",
+          "scope": "The complete original conjecture concerns every prime and positive index. Its modulo-seven illustration and the related-entry pointer are accounted for.",
+          "source_statement": "OEIS A224899 COMMENTS line 200 states Bala’s conjecture for prime p and n >= 1 with period p-1. The frozen README explicitly asks for the resulting congruence."
+        },
+        "dependencies": "The frozen target imports Mathlib and gives its own finite definitions. The supplied solution imports the fixed TrureTuring module and specializes the target at two. Formal validation is assigned to server admission and repository CI.",
+        "domains": "The sequence and summation indices are naturals, sequence values and numerator arithmetic are integers, and residues are elements of ZMod p with prime natural modulus.",
+        "evidence": {
+          "audit_sha256": "69d2bb8da746ae3d943283745be728c634f8bd13959fe58e52779e05de8a01f3",
+          "owner_pull_request": 1,
+          "proposal_sha256": "b3a79e0897288575cd217319ba748869831669b89f3a80d7b808026f52267239"
+        },
+        "nonvacuity": "Prime two with index one and prime seven with index one are admissible instances. The finite formula defines the sequence at each index and the conjecture has a universal conclusion.",
+        "preparer": "site-publication-30c7f66c240712a7dff9f86e8a88d36313452ae6",
+        "reviewer": "site-review-HMqDwxHjeUDOeKePd3EgA0-smd5FvC_ewS4RNVPJMXw",
+        "source_sha256": "6fd129aac7fabbbe0d16561795cb2f5c1271c6990d14e0b3ee4cb8298b6a59ea",
+        "target_digest": "708f918edef488b94bfa68d57fa03e79de3b7b6e5b270283084da7b7d9d63d9d"
+      },
       "source": {
         "authors": [
           "Peter Bala"
@@ -34,7 +58,7 @@
         "revision": "30c7f66c240712a7dff9f86e8a88d36313452ae6",
         "sha256": "6fd129aac7fabbbe0d16561795cb2f5c1271c6990d14e0b3ee4cb8298b6a59ea"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "708f918edef488b94bfa68d57fa03e79de3b7b6e5b270283084da7b7d9d63d9d"
     }
   }
