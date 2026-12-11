@@ -1,0 +1,49 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The offset is zero as in source line 184. At n=0 the sole k=0 term uses the conventional zeroth power equal to one. The period claim starts at n=1.",
+      "clause": "sequence-egf",
+      "conclusion": "OEISA224899.a supplies the coefficients of the named sequence via the finite formula in the next source clause. The OEIS entry explicitly contains the equivalent finite coefficient formula.",
+      "definitions": "OEIS NAME line 131 and EXAMPLE lines 259–263 identify a(n) by its exponential generating series. The coefficient of x^n in sinh(kx)^k multiplied by n! gives the finite binomial expression H. Terms with k greater than n vanish.",
+      "dependencies": "Mathlib supplies the integer arithmetic and finite sums. The analytic EGF identification is checked mathematically against the source, and the finite formula is the formal definition.",
+      "hypotheses": "The expression uses hyperbolic sine with the exponential generating normalization x^n/n!. These fix the coefficients before any reduction modulo a prime.",
+      "nonvacuity": "The generating series specifies a fixed sequence with explicit initial coefficients in the source. The Lean finite sums provide an integer for each natural index.",
+      "quantifiers": "The generating identity fixes one coefficient at every nonnegative index n. The exponent index k ranges over nonnegative integers. The Lean sequence is defined on all natural n.",
+      "scope_and_credit": "The original AUTHOR field credits Paul D. Hanna for the sequence entry. Peter Bala proposed the conjecture on 29 May 2022. The coefficient formulation follows the entry and the fixed TrureTuring module.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The source Mathematica list initializes a(0)=1 separately, and the Lean formula gives this via k=j=0. The denominator is one at k=0 and always positive. Division is over integers even at p=2.",
+      "clause": "finite-coefficients",
+      "conclusion": "The finite sum matches the reindexed source expression. The fixed coefficient_bridge supports exact division. The displayed values 1, 1, 8, 163 match the source data and example.",
+      "definitions": "The source Mathematica formula at line 286 is (-1)^j times binomial(k,j) times k^n times (k-2j)^n divided by 2^k. The substitution j to k-j gives the signed numerator and base in H. The outer sum defines a.",
+      "dependencies": "Mathlib supplies Finset.range, Nat.choose and integer powers and division. The fixed upstream numerator_bridge and coefficient_bridge establish division exactness for the identical coefficient definition.",
+      "hypotheses": "The numerator is computed in integers. For j in range (k+1), k-j is the ordinary nonnegative difference. The fixed numerator_bridge supplies a factor 2^k before integer division.",
+      "nonvacuity": "The expression defines a(n) by finite sums over explicit bounds with positive denominator. The first four source coefficients give concrete instances of the sequence.",
+      "quantifiers": "The outer index n ranges over naturals including zero. The index k runs from zero through n and j from zero through k, both inclusive under Finset.range (bound + 1).",
+      "scope_and_credit": "The source finite expression appears in Václav Kotešovec’s Mathematica contribution dated 29 October 2014. TrureTuring uses the equivalent finite coefficient formulation to establish its modular results.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At p=2 the shift is one, with n=1 admissible. The source values a(1)=1 and a(2)=8 are the recorded counterexample. The companion theorem covers every odd prime.",
+      "clause": "universal-period",
+      "conclusion": "Pure periodicity from the first positive index with p-1 as a period means equality of the residues of a(n+p-1) and a(n) for all permitted p,n. Lean asserts this universal relation.",
+      "definitions": "The a in the congruence denotes the same finite A224899 sequence. Equality of integer images in ZMod p expresses congruence modulo p. The shift n+(p-1) is a natural difference well defined for primes.",
+      "dependencies": "The target uses Nat.Prime, closed integer sequence definitions and ZMod. The separately supplied solution invokes the fixed bala_conjecture_two_false after specialization at two.",
+      "hypotheses": "The source quantifies over every prime and every positive integer index. The target includes both hypotheses. Prime two is included and index zero is outside the period assertion.",
+      "nonvacuity": "The pair p=2 and n=1 satisfies both hypotheses, and the source example p=7 is another instance. The conjecture imposes actual residue equalities.",
+      "quantifiers": "The source says let p be prime and n >= 1. Lean universally quantifies p and n over naturals with p.Prime and 1 ≤ n. Every prime, including two, is covered.",
+      "scope_and_credit": "The sole conjecture belongs to Peter Bala, COMMENTS line 200 dated 29 May 2022. TrureTuring refutes the two-prime instance and proves the odd-prime case. The modulo-seven example illustrates the same question.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "b3a79e0897288575cd217319ba748869831669b89f3a80d7b808026f52267239",
+  "repository": "lean4human/L4H-20261210-094818-2E2E-oeis-a224899-sinh-power-prime-period",
+  "reviewer_operation": "site-review-HMqDwxHjeUDOeKePd3EgA0-smd5FvC_ewS4RNVPJMXw",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The complete problem-specific frozen README was compared with the full OEIS A224899 entry. NAME and OFFSET identify the sequence, COMMENTS line 200 contains its sole conjecture, and FORMULA, EXAMPLE and Mathematica support the coefficient representation. The three clauses cover the sequence, the integer coefficient definition and the full universal congruence assertion. The modulo-seven example illustrates the assertion. A245322 is a cross-reference to a separate sine-based entry. Target.lean represents the defining expressions and the two quantifiers and asserts the requested relation with p-1 as a period. The upstream disproof addresses the all-primes statement by its p=2 instance. The rest of the README is the standard workspace template.",
+  "source_digest": "6fd129aac7fabbbe0d16561795cb2f5c1271c6990d14e0b3ee4cb8298b6a59ea",
+  "target_id": "proposition"
+}

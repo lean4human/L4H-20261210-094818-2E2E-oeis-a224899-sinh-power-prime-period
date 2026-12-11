@@ -1,0 +1,87 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $a(n)$ be the sequence OEIS A224899, with exponential generating function\n\n$$\n\\sum_{n\\ge 0}a(n)\\frac{x^n}{n!}=\\sum_{k\\ge 0}\\sinh(kx)^k.\n$$",
+      "id": "sequence-egf",
+      "lean_fragment": "def OEISA224899.H (n k : ℕ) : ℤ :=\n  (∑ j ∈ range (k + 1), (-1 : ℤ) ^ (k - j) * (Nat.choose k j : ℤ) *\n    ((k : ℤ) * (2 * (j : ℤ) - k)) ^ n) / 2 ^ k\n\ndef OEISA224899.a (n : ℕ) : ℤ :=\n  ∑ k ∈ range (n + 1), OEISA224899.H n k",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The Lean target uses the following finite coefficient formula for the integer sequence.\n\n$$\na(n)=\\sum_{k=0}^{n}\\frac{1}{2^k}\\sum_{j=0}^{k}\n(-1)^{k-j}\\binom{k}{j}\\bigl(k(2j-k)\\bigr)^n\n\\qquad(n\\ge 0).\n$$\n\nEach division by $2^k$ is exact. The coefficients begin with $a(0)=1$, $a(1)=1$, $a(2)=8$, and $a(3)=163$.",
+      "id": "finite-coefficients",
+      "lean_fragment": "def OEISA224899.H (n k : ℕ) : ℤ :=\n  (∑ j ∈ range (k + 1), (-1 : ℤ) ^ (k - j) * (Nat.choose k j : ℤ) *\n    ((k : ℤ) * (2 * (j : ℤ) - k)) ^ n) / 2 ^ k\n\ndef OEISA224899.a (n : ℕ) : ℤ :=\n  ∑ k ∈ range (n + 1), OEISA224899.H n k",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every prime $p$ and every integer $n\\ge 1$, does the period relation\n\n$$\na(n+p-1)\\equiv a(n)\\pmod p.\n$$\nhold?",
+      "id": "universal-period",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ p n : ℕ, p.Prime → 1 ≤ n →\n    (OEISA224899.a (n + (p - 1)) : ZMod p) = (OEISA224899.a n : ZMod p)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-30c7f66c240712a7dff9f86e8a88d36313452ae6",
+  "reading": {
+    "en": {
+      "contribution": "The frozen proposition expresses the explicit finite coefficient formula and the proposed period p−1 for every prime. The fixed TrureTuring result refutes the p=2 instance and its companion establishes the period for all odd primes.",
+      "credit": "Peter Bala proposed the conjecture on 29 May 2022. OEIS A224899 supplies the sequence and Václav Kotešovec’s coefficient formula. The fixed TrureTuring module at revision 1161e97e2525bf5f234321685d4420c8c52f30a4 supplies the modular results.",
+      "motivation": "The question concerns periodicity modulo primes of integer coefficients of a hyperbolic-sine exponential generating function from the first positive index.",
+      "statement": "Let $a(n)$ be the sequence OEIS A224899, with exponential generating function\n\n$$\n\\sum_{n\\ge 0}a(n)\\frac{x^n}{n!}=\\sum_{k\\ge 0}\\sinh(kx)^k.\n$$\n\nFor every prime $p$ and every integer $n\\ge 1$, does the period relation\n\n$$\na(n+p-1)\\equiv a(n)\\pmod p.\n$$\nhold?",
+      "title": "Bala’s prime-period conjecture for OEIS A224899"
+    },
+    "zh": {
+      "contribution": "冻结命题以明确的有限系数公式定义数列，并对每个素数断言周期 p−1。固定上游声明否证素数二的情形，同模块结果证明每个奇素数的情形。",
+      "credit": "Peter Bala 于 2022 年 5 月 29 日在 OEIS A224899 评论中提出猜想。原条目记载数列与 Václav Kotešovec 的有限系数公式。固定 TrureTuring 版本 1161e97e2525bf5f234321685d4420c8c52f30a4 给出了模素数的形式化结果。",
+      "motivation": "该题研究双曲正弦指数生成函数的整数系数从首个正下标起，在各素数模下是否具有指定周期。",
+      "statement": "设 $a(n)$ 为 OEIS A224899 数列，其指数生成函数为\n\n$$\n\\sum_{n\\ge 0}a(n)\\frac{x^n}{n!}=\\sum_{k\\ge 0}\\sinh(kx)^k.\n$$\n\n是否对每个素数 $p$，数列从下标 $1$ 起模 $p$ 以 $p-1$ 为一个周期？即对每个素数 $p$ 和每个整数 $n\\ge 1$，是否都有\n\n$$\na(n+p-1)\\equiv a(n)\\pmod p.\n$$",
+      "title": "Bala 关于 OEIS A224899 的素数模周期猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-094818-2E2E-oeis-a224899-sinh-power-prime-period",
+  "review_scope": {
+    "boundary_cases": "The sequence is defined at zero with a(0)=1. The period begins at one, including prime two. Exact integer division by 2^k precedes the residue map.",
+    "correspondence": {
+      "conclusion": "Congruence of a(n+p-1) and a(n) modulo p is represented by equality of their integer casts to ZMod p.",
+      "correspondence": "The frozen manuscript, accepted bilingual content and finite-sum Lean definitions agree with the source after the inner-index reversal. The proposition preserves the universal statement.",
+      "definitions": "The EGF in NAME and EXAMPLE is represented by the finite binomial sum from the Mathematica entry, reindexed by j to k-j. Integer division is exact by the fixed upstream coefficient bridge.",
+      "hypotheses": "The only hypotheses of the modular assertion are p prime and n at least one. Both are present in the frozen Lean implication.",
+      "reviewer": "site-review-HMqDwxHjeUDOeKePd3EgA0-smd5FvC_ewS4RNVPJMXw",
+      "scope": "The complete original conjecture concerns every prime and positive index. Its modulo-seven illustration and the related-entry pointer are accounted for.",
+      "source_statement": "OEIS A224899 COMMENTS line 200 states Bala’s conjecture for prime p and n >= 1 with period p-1. The frozen README explicitly asks for the resulting congruence."
+    },
+    "dependencies": "The frozen target imports Mathlib and gives its own finite definitions. The supplied solution imports the fixed TrureTuring module and specializes the target at two. Formal validation is assigned to server admission and repository CI.",
+    "domains": "The sequence and summation indices are naturals, sequence values and numerator arithmetic are integers, and residues are elements of ZMod p with prime natural modulus.",
+    "nonvacuity": "Prime two with index one and prime seven with index one are admissible instances. The finite formula defines the sequence at each index and the conjecture has a universal conclusion.",
+    "preparer": "site-publication-30c7f66c240712a7dff9f86e8a88d36313452ae6",
+    "reviewer": "site-review-HMqDwxHjeUDOeKePd3EgA0-smd5FvC_ewS4RNVPJMXw",
+    "source_sha256": "6fd129aac7fabbbe0d16561795cb2f5c1271c6990d14e0b3ee4cb8298b6a59ea",
+    "target_digest": "708f918edef488b94bfa68d57fa03e79de3b7b6e5b270283084da7b7d9d63d9d"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Peter Bala"
+    ],
+    "locator": "OEIS A224899, Comments (%C), Peter Bala’s note dated 29 May 2022, beginning “Conjecture: Let p be prime.”",
+    "path": "README.md",
+    "prior_credit": "Peter Bala proposed the all-primes conjecture. TrureTuring refutes its instance at p = 2 in bala_conjecture_two_false and proves the period for every odd prime in bala_conjecture_odd at revision 1161e97e2525bf5f234321685d4420c8c52f30a4.",
+    "revision": "30c7f66c240712a7dff9f86e8a88d36313452ae6",
+    "sha256": "6fd129aac7fabbbe0d16561795cb2f5c1271c6990d14e0b3ee4cb8298b6a59ea"
+  },
+  "source_digest": "6fd129aac7fabbbe0d16561795cb2f5c1271c6990d14e0b3ee4cb8298b6a59ea",
+  "sources": {
+    "README.md": {
+      "sha256": "6fd129aac7fabbbe0d16561795cb2f5c1271c6990d14e0b3ee4cb8298b6a59ea"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen Finset\n\n/-- The finite coefficient formula used for OEIS A224899. -/\ndef OEISA224899.H (n k : ℕ) : ℤ :=\n  (∑ j ∈ range (k + 1), (-1 : ℤ) ^ (k - j) * (Nat.choose k j : ℤ) *\n    ((k : ℤ) * (2 * (j : ℤ) - k)) ^ n) / 2 ^ k\n\ndef OEISA224899.a (n : ℕ) : ℤ :=\n  ∑ k ∈ range (n + 1), OEISA224899.H n k\n\n/-- Bala's proposed period for all primes and positive indices. -/\ndef wishpool_target_prop : Prop :=\n  ∀ p n : ℕ, p.Prime → 1 ≤ n →\n    (OEISA224899.a (n + (p - 1)) : ZMod p) = (OEISA224899.a n : ZMod p)\n",
+    "state": "preparing",
+    "target_digest": "708f918edef488b94bfa68d57fa03e79de3b7b6e5b270283084da7b7d9d63d9d"
+  },
+  "target_id": "proposition"
+}
